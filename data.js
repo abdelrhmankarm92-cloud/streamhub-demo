@@ -23,7 +23,7 @@ const DEFAULT_SERVICES = [
   { id:'shahid',    cat:'streaming', name:{ar:'شاهد VIP', fr:'Shahid VIP'},  mark:'ش',    hue:180, durations:[{label:M1,price:900},{label:M3,price:2400},{label:Y1,price:8500}] },
   { id:'disney',    cat:'streaming', name:{ar:'ديزني+', fr:'Disney+'},      mark:'D+',   hue:222, durations:[{label:M1,price:1200},{label:M3,price:3200},{label:Y1,price:11000}] },
   { id:'prime',     cat:'streaming', name:{ar:'برايم فيديو', fr:'Prime Video'}, mark:'P', hue:200, durations:[{label:M1,price:1000},{label:M3,price:2800},{label:Y1,price:9500}] },
-  { id:'appletv',   cat:'streaming', name:{ar:'آبل TV+', fr:'Apple TV+'},   mark:'',     hue:250, durations:[{label:M1,price:1100},{label:M3,price:3000},{label:Y1,price:10000}] },
+  { id:'appletv',   cat:'streaming', name:{ar:'آبل TV+', fr:'Apple TV+'},   mark:'A+',   hue:250, durations:[{label:M1,price:1100},{label:M3,price:3000},{label:Y1,price:10000}] },
 
   { id:'spotify',   cat:'music',     name:{ar:'سبوتيفاي', fr:'Spotify'},     mark:'S',    hue:142, durations:[{label:M1,price:700},{label:M3,price:1900},{label:Y1,price:6500}] },
   { id:'anghami',   cat:'music',     name:{ar:'أنغامي', fr:'Anghami'},      mark:'A',    hue:300, durations:[{label:M1,price:600},{label:M3,price:1600},{label:Y1,price:5500}] },

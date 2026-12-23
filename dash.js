@@ -205,6 +205,7 @@
     }
     var ta = el('textarea');
     ta.placeholder = t('dash.detailsPh');
+    ta.spellcheck = false;
     ta.value = o.account || '';
     panel.appendChild(ta);
 
@@ -301,7 +302,8 @@
     box.innerHTML = '';
     services.forEach(function (s) {
       var row = el('div', 'srow');
-      var mark = el('span', 'svc-mark' + ((s.mark || '').length > 1 ? ' txt' : ''), s.mark || '?');
+      var mk = s.mark || tx(s.name).slice(0, 2);
+      var mark = el('span', 'svc-mark' + (mk.length > 1 ? ' txt' : ''), mk);
       mark.style.setProperty('--hue', s.hue || 265);
       row.appendChild(mark);
 

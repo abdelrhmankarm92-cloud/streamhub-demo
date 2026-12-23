@@ -126,16 +126,17 @@
   function seedOrders() {
     if (localStorage.getItem(KEYS.orders) !== null) return;
     var now = Date.now(), h = 3600 * 1000;
+    if (localStorage.getItem(KEYS.counter) === null) write(KEYS.counter, 41);
     var list = [
-      { id:uid('o'), code:42, name:'عميل تجريبي', phone:'0550 00 00 01',
+      { id:uid('o'), code:41, name:'عميل تجريبي', phone:'0550 00 00 01',
         serviceId:'netflix', serviceName:{ ar:'نتفليكس', fr:'Netflix' },
         durationLabel:{ ar:'3 أشهر', fr:'3 mois' }, price:4000, note:'', status:'new',
         account:'', createdAt:new Date(now - 2*h).toISOString(), updatedAt:new Date(now - 2*h).toISOString(), seed:true },
-      { id:uid('o'), code:41, name:'عميل تجريبي', phone:'0550 00 00 02',
+      { id:uid('o'), code:40, name:'عميل تجريبي', phone:'0550 00 00 02',
         serviceId:'iptv', serviceName:{ ar:'IPTV', fr:'IPTV' },
         durationLabel:{ ar:'3 أشهر', fr:'3 mois' }, price:3200, note:'', status:'paid',
         account:'', createdAt:new Date(now - 26*h).toISOString(), updatedAt:new Date(now - 20*h).toISOString(), seed:true },
-      { id:uid('o'), code:40, name:'عميل تجريبي', phone:'0550 00 00 03',
+      { id:uid('o'), code:39, name:'عميل تجريبي', phone:'0550 00 00 03',
         serviceId:'spotify', serviceName:{ ar:'سبوتيفاي', fr:'Spotify' },
         durationLabel:{ ar:'سنة', fr:'12 mois' }, price:6500, note:'', status:'activated',
         account:'demo.spotify@mail.com\nMot de passe : ••••••••\nProfil : 3',
