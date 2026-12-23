@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التحكم — StreamHub</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cff'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dash-body">
+
+<!-- login gate -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7.5l8 4.5-8 4.5z" fill="currentColor"/></svg>
+    </span>
+    <h2 data-i18n="login.title">دخول لوحة التحكم</h2>
+    <p data-i18n="login.sub">سجّل دخولك عشان تدير الطلبات.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="lUser" data-i18n="users.username">اسم الدخول</label>
+        <input id="lUser" name="username" type="text" autocomplete="username" dir="ltr" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="lPass" data-i18n="users.password">كلمة السر</label>
+        <input id="lPass" name="password" type="password" autocomplete="current-password" dir="ltr">
+      </div>
+      <p class="gate-err" id="loginErr" hidden data-i18n="login.err">اسم الدخول أو كلمة السر مش صح.</p>
+      <button class="btn btn-primary btn-block" type="submit" data-i18n="login.btn">دخول</button>
+    </form>
+    <div class="gate-hint" data-i18n-html="login.hint"></div>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="StreamHub">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7.5l8 4.5-8 4.5z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>StreamHub</strong>
+        <small data-i18n="dash.brand">لوحة المالك</small>
+      </span>
+    </a>
+    <div class="head-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Changer la langue">FR</button>
+      <a class="btn btn-ghost btn-sm" href="index.html" data-i18n="dash.store">المتجر</a>
+      <a class="btn btn-primary btn-sm" href="index.html#services" data-i18n="dash.newOrder">طلب جديد</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap dash" id="dashApp" hidden>
+
+  <div class="dash-head">
+    <div>
+      <h1 data-i18n="dash.title">لوحة التحكم</h1>
+      <p class="muted" data-i18n="dash.sub">الطلبات، العملاء، الخدمات والأسعار — كله من مكان واحد.</p>
+    </div>
+  </div>
+
+  <nav class="dash-nav" role="tablist" aria-label="views">
+    <button type="button" data-view="orders" aria-selected="true" data-i18n="dash.tab.orders">الطلبات</button>
+    <button type="button" data-view="customers" aria-selected="false" data-i18n="dash.tab.customers">العملاء</button>
+    <button type="button" data-view="services" aria-selected="false" data-admin="1" data-i18n="dash.tab.services">الخدمات</button>
+    <button type="button" data-view="users" aria-selected="false" data-admin="1" data-i18n="dash.tab.users">المستخدمين</button>
+    <div class="who">
+      <span id="whoName"></span>
+      <span class="role-chip" id="whoRole"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn" data-i18n="common.logout">خروج</button>
+    </div>
+  </nav>
+
+  <!-- orders -->
+  <section id="viewOrders">
+    <div class="stats" id="stats"></div>
+
+    <div class="seed-note" id="seedNote" hidden>
+      <span data-i18n="dash.seedNote">في طلبات تجريبية معروضة عشان تشوف الشكل.</span>
+      <button class="btn btn-ghost btn-sm" type="button" id="clearSeed" data-i18n="dash.clearSeed">مسح الطلبات التجريبية</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" data-i18n-ph="dash.search" placeholder="ابحث بالاسم أو الهاتف">
+      </div>
+    </div>
+
+    <section id="orderList" class="orders" aria-live="polite"></section>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h3 data-i18n="dash.emptyTitle">مفيش طلبات لسه</h3>
+      <p data-i18n="dash.emptyText">أول ما ييجي طلب من المتجر هيظهر هنا على طول.</p>
+      <a class="btn btn-primary btn-sm" href="index.html#services" data-i18n="dash.emptyBtn">اعمل طلب تجريبي</a>
+    </div>
+  </section>
+
+  <!-- customers -->
+  <section id="viewCustomers" hidden>
+    <div class="dash-head">
+      <div>
+        <h2 data-i18n="cust.title" style="margin:0;font-size:22px">العملاء</h2>
+        <p class="muted" data-i18n="cust.sub">كل عميل طلب من المتجر، وكل اللي طلبه.</p>
+      </div>
+    </div>
+    <div class="orders" id="customerList"></div>
+    <div id="custEmpty" class="empty" hidden>
+      <h3 data-i18n="cust.empty">مفيش عملاء لسه</h3>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section id="viewServices" hidden>
+    <div class="dash-head">
+      <div>
+        <h2 data-i18n="svc.title" style="margin:0;font-size:22px">الخدمات والأسعار</h2>
+        <p class="muted" data-i18n="svc.sub">ضيف، عدّل أو امسح أي خدمة وسعرها.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" id="addSvc" data-i18n="svc.add">خدمة جديدة</button>
+    </div>
+    <div class="svc-table" id="svcList"></div>
+    <div id="svcEmpty" class="empty" hidden><h3 data-i18n="svc.empty">مفيش خدمات.</h3></div>
+  </section>
+
+  <!-- users -->
+  <section id="viewUsers" hidden>
+    <div class="dash-head">
+      <div>
+        <h2 data-i18n="users.title" style="margin:0;font-size:22px">المستخدمين</h2>
+        <p class="muted" data-i18n="users.sub">الأدمن بيعمل كل حاجة. الموظف بيشوف الطلبات ويغيّر حالتها بس.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" id="addUser" data-i18n="users.add">مستخدم جديد</button>
+    </div>
+    <div class="svc-table" id="userList"></div>
+  </section>
+
+  <p class="dash-foot" data-i18n="dash.foot">نسخة تجريبية — الطلبات محفوظة في متصفحك (localStorage) بدون سيرفر.</p>
+</main>
+
+<!-- service editor -->
+<div class="modal" id="svcModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+    <button class="sheet-close" type="button" data-close="1" aria-label="close">&times;</button>
+    <h3 id="svcModalTitle">خدمة جديدة</h3>
+    <form id="svcForm">
+      <div class="field">
+        <label for="sNameAr" data-i18n="svc.nameAr">الاسم بالعربي</label>
+        <input id="sNameAr" name="nameAr" type="text">
+      </div>
+      <div class="field">
+        <label for="sNameFr" data-i18n="svc.nameFr">الاسم بالفرنسي</label>
+        <input id="sNameFr" name="nameFr" type="text" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="sCat" data-i18n="svc.cat">القسم</label>
+        <select id="sCat" name="cat"></select>
+      </div>
+      <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label for="sMark" data-i18n="svc.mark">الحرف على الأيقونة</label>
+          <input id="sMark" name="mark" type="text" maxlength="3" dir="ltr" data-i18n-ph="svc.markPh" placeholder="N">
+        </div>
+        <div>
+          <label for="sHue" data-i18n="svc.hue">لون الأيقونة</label>
+          <input id="sHue" name="hue" type="range" min="0" max="360" step="5" value="265" style="padding:0;height:44px">
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="svc.durations">المدد والأسعار</label>
+        <div class="dur-editor" id="durEditor"></div>
+        <button class="btn btn-ghost btn-sm add-dur" type="button" id="addDur" data-i18n="svc.addDur">+ إضافة مدة</button>
+      </div>
+      <p class="err" id="svcErr" hidden></p>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn btn-primary" type="submit" style="flex:1" data-i18n="svc.save">حفظ الخدمة</button>
+        <button class="btn btn-ghost" type="button" data-close="1" data-i18n="dash.cancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- user editor -->
+<div class="modal" id="userModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <button class="sheet-close" type="button" data-close="1" aria-label="close">&times;</button>
+    <h3 id="userModalTitle" data-i18n="users.newTitle">مستخدم جديد</h3>
+    <form id="userForm">
+      <div class="field">
+        <label for="uName" data-i18n="users.name">الاسم</label>
+        <input id="uName" name="name" type="text">
+      </div>
+      <div class="field">
+        <label for="uUser" data-i18n="users.username">اسم الدخول</label>
+        <input id="uUser" name="username" type="text" dir="ltr" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="uPass" data-i18n="users.password">كلمة السر</label>
+        <input id="uPass" name="password" type="text" dir="ltr" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="uRole" data-i18n="users.role">الصلاحية</label>
+        <select id="uRole" name="role">
+          <option value="employee" data-i18n="role.employee">موظف</option>
+          <option value="admin" data-i18n="role.admin">أدمن</option>
+        </select>
+      </div>
+      <p class="err" id="userErr" hidden></p>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn btn-primary" type="submit" style="flex:1" data-i18n="svc.save">حفظ</button>
+        <button class="btn btn-ghost" type="button" data-close="1" data-i18n="dash.cancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>

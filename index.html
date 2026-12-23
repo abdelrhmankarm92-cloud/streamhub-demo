@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StreamHub — اشتراكات رقمية</title>
+<meta name="description" content="متجر اشتراكات رقمية: نتفليكس، IPTV، سناب شات والمزيد. اختر الخدمة والمدة وأرسل طلبك. نسخة تجريبية للعرض.">
+<meta name="theme-color" content="#07070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cff'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#services" data-i18n="a11y.skip">تخطَّ إلى الخدمات</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="StreamHub">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7.5l8 4.5-8 4.5z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>StreamHub</strong>
+        <small data-i18n="brand.tag">اشتراكات رقمية</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">الخدمات</a>
+      <a href="#how" data-i18n="nav.how">كيف يعمل</a>
+      <a href="#faq" data-i18n="nav.faq">الأسئلة</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Changer la langue">FR</button>
+      <a class="btn btn-ghost btn-sm hide-sm" href="dashboard.html" data-i18n="nav.dashboard">لوحة التحكم</a>
+      <a class="btn btn-primary btn-sm" href="#services" data-i18n="nav.order">اطلب الآن</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">نسخة تجريبية — معاينة للعميل</span></span>
+        <h1 data-i18n-html="hero.title">اشتراكاتك الرقمية <em>بضغطة واحدة</em></h1>
+        <p class="lede" data-i18n="hero.lede">نتفليكس، IPTV، سناب شات والمزيد. يختار العميل الخدمة والمدة، يبعت الطلب، ويوصلك في لوحة التحكم جاهز للتفعيل.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#services" data-i18n="hero.cta">تصفح الخدمات</a>
+          <a class="btn btn-ghost" href="#how" data-i18n="hero.cta2">كيف يعمل</a>
+        </div>
+        <ul class="chips">
+          <li data-i18n="hero.chip1">تفعيل بعد تأكيد الدفع</li>
+          <li data-i18n="hero.chip2">طلب في 30 ثانية</li>
+          <li data-i18n="hero.chip3">متابعة كاملة للطلبات</li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-hidden="true">
+        <div class="hc-top">
+          <span class="hc-badge" data-i18n="heroCard.title">طلب جديد</span>
+          <span class="hc-code">#0042</span>
+        </div>
+        <div class="hc-row"><span data-i18n="heroCard.service">الخدمة</span><b>Netflix</b></div>
+        <div class="hc-row"><span data-i18n="heroCard.duration">المدة</span><b data-i18n="heroCard.durVal">3 أشهر</b></div>
+        <div class="hc-row"><span data-i18n="heroCard.price">السعر</span><b class="hc-price">4 000 دج</b></div>
+        <div class="hc-row"><span data-i18n="heroCard.status">الحالة</span><b class="pill pill-activated" data-i18n="status.activated">مفعّل</b></div>
+        <div class="hc-foot"><span class="hc-avatar">ي</span><span data-i18n="heroCard.customer">ياسين ب. — 0555 12 34 56</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 data-i18n="services.title">الخدمات</h2>
+        <p data-i18n="services.sub">كل خدمة بمددها وأسعارها. اضغط على المدة اللي تناسبك.</p>
+      </header>
+      <div class="cats" id="cats" role="tablist" aria-label="categories"></div>
+      <div class="grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 data-i18n="how.title">كيف يعمل</h2>
+        <p data-i18n="how.sub">ثلاث خطوات من الاختيار للتفعيل.</p>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3 data-i18n="how.s1t">اختر الخدمة والمدة</h3>
+          <p data-i18n="how.s1d">شهر، 3 أشهر أو سنة — والسعر ظاهر قبل ما تطلب.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3 data-i18n="how.s2t">اكتب اسمك ورقمك</h3>
+          <p data-i18n="how.s2d">بيانات بسيطة، والطلب يوصل للمالك على طول.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3 data-i18n="how.s3t">استلم التفعيل</h3>
+          <p data-i18n="how.s3d">بعد تأكيد الدفع يوصلك تفعيل الاشتراك وبيانات الحساب على واتساب.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2 data-i18n="faq.title">أسئلة شائعة</h2>
+        <p data-i18n="faq.sub">أهم اللي بيسأل عنه العميل.</p>
+      </header>
+      <div class="faq">
+        <details>
+          <summary data-i18n="faq.q1">كيف أطلب؟</summary>
+          <p data-i18n="faq.a1">اختر الخدمة والمدة، اكتب اسمك ورقم هاتفك، واضغط تأكيد الطلب. الطلب يظهر عند المالك في لوحة التحكم.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">كيف يوصلني الاشتراك؟</summary>
+          <p data-i18n="faq.a2">بعد تأكيد الدفع، يفعّل المالك الاشتراك ويسجّل بيانات الحساب في الطلب، وتوصلك على واتساب.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">الأسعار والمدد ثابتة؟</summary>
+          <p data-i18n="faq.a3">كل الأسعار هنا نماذج للعرض، وتتغير من إعدادات الموقع بسهولة قبل النشر النهائي.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">الطلبات محفوظة فين؟</summary>
+          <p data-i18n="faq.a4">في هذه النسخة التجريبية تُحفظ الطلبات في متصفحك فقط. النسخة النهائية بتحتاج قاعدة بيانات وسيرفر.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <div>
+        <h2 data-i18n="cta.title">جرّبها بنفسك</h2>
+        <p data-i18n="cta.sub">اطلب طلب تجريبي وشوفه يظهر في لوحة التحكم على طول.</p>
+      </div>
+      <a class="btn btn-primary" href="dashboard.html" data-i18n="cta.btn">افتح لوحة التحكم</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark sm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 7.5l8 4.5-8 4.5z" fill="currentColor"/></svg>
+      </span>
+      <strong>StreamHub</strong>
+    </div>
+    <p class="foot-note" data-i18n="footer.note">نسخة تجريبية — الأسعار والأسماء نماذج للعرض، والطلبات تُحفظ في متصفحك فقط.</p>
+    <a class="foot-link" href="dashboard.html" data-i18n="nav.dashboard">لوحة التحكم</a>
+  </div>
+</footer>
+
+<!-- order dialog -->
+<div class="modal" id="orderModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="sheet-close" type="button" data-close="1" aria-label="إغلاق">&times;</button>
+
+    <div id="orderStep">
+      <h3 id="modalTitle" data-i18n="order.title">أكمل طلبك</h3>
+      <p class="sheet-sub" data-i18n="order.sub">بياناتك بتوصل للمالك مباشرة عشان يفعّل الاشتراك.</p>
+
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="fName" data-i18n="order.name">الاسم</label>
+          <input id="fName" name="name" type="text" autocomplete="name" data-i18n-ph="order.namePh" placeholder="اسمك الكامل">
+          <p class="err" data-err="name" hidden data-i18n="order.errName">اكتب اسمك من فضلك.</p>
+        </div>
+
+        <div class="field">
+          <label for="fPhone" data-i18n="order.phone">رقم الهاتف</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05 55 12 34 56">
+          <p class="err" data-err="phone" hidden data-i18n="order.errPhone">رقم الهاتف مش صحيح.</p>
+        </div>
+
+        <div class="field">
+          <label for="fService" data-i18n="order.service">الخدمة</label>
+          <select id="fService" name="service"></select>
+        </div>
+
+        <fieldset class="field">
+          <legend data-i18n="order.duration">المدة</legend>
+          <div class="dur-row" id="durRow"></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="fNote" data-i18n="order.note">ملاحظات (اختياري)</label>
+          <textarea id="fNote" name="note" rows="2" data-i18n-ph="order.notePh" placeholder="مثال: الحساب لشخصين، أو الخدمة اللي عايزها"></textarea>
+        </div>
+
+        <div class="sum">
+          <span data-i18n="order.total">الإجمالي</span>
+          <strong id="sumPrice">—</strong>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="order.submit">تأكيد الطلب</button>
+        <p class="fine" data-i18n="order.fine">الطلب محفوظ عند المالك، والدفع والتفعيل بيتم الاتفاق عليهم على واتساب.</p>
+      </form>
+    </div>
+
+    <div id="doneStep" hidden>
+      <div class="done-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 data-i18n="order.doneTitle">تم استلام طلبك</h3>
+      <p class="sheet-sub" data-i18n="order.doneText">طلبك وصل للمالك، وهيوصلك تأكيد التفعيل على واتساب.</p>
+      <div class="receipt" id="receipt"></div>
+      <a class="btn btn-wa btn-block" id="waLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.3 12.9l-.4.5.6 2.2-2.3-.6-.5.3A8 8 0 1112 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.8.9-.8 1.9s.7 2 .8 2.1c.1.2 1.4 2.2 3.4 3 1.7.7 2.1.6 2.5.6.5 0 1.4-.5 1.6-1s.2-1 .2-1.1c-.1-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.4 0-.2 0-.3-.1-.4l-.6-1.4c-.1-.3-.2-.3-.4-.3H9z"/></svg>
+        <span data-i18n="order.wa">أرسل التفاصيل على واتساب</span>
+      </a>
+      <button class="btn btn-ghost btn-block" type="button" id="againBtn" data-i18n="order.another">طلب تاني</button>
+      <a class="fine center" href="dashboard.html" data-i18n="order.seeDash">شوف الطلب في لوحة التحكم</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
